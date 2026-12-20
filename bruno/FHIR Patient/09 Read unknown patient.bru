@@ -1,0 +1,22 @@
+meta {
+  name: Read unknown patient
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{fhirUrl}}/Patient/does-not-exist-pw-portfolio-0000
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/fhir+json
+}
+
+tests {
+  test("returns 404 with an OperationOutcome", function () {
+    expect(res.getStatus()).to.equal(404);
+    expect(res.getBody().resourceType).to.equal("OperationOutcome");
+  });
+}

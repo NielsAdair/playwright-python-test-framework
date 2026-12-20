@@ -1,0 +1,22 @@
+meta {
+  name: Read updated patient
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{fhirUrl}}/Patient/{{patientId}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/fhir+json
+}
+
+tests {
+  test("the change was saved", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().telecom[0].value).to.equal("555-0199");
+  });
+}

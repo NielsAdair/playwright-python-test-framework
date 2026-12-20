@@ -1,0 +1,23 @@
+meta {
+  name: Get booking
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{bookerUrl}}/booking/{{bookingId}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("returns 200 with the saved data", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().firstname).to.equal("Test");
+    expect(res.getBody().lastname).to.equal("User");
+  });
+}

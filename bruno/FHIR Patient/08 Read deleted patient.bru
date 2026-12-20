@@ -1,0 +1,21 @@
+meta {
+  name: Read deleted patient
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{fhirUrl}}/Patient/{{patientId}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/fhir+json
+}
+
+tests {
+  test("deleted is 410 Gone, not 404", function () {
+    expect(res.getStatus()).to.equal(410);
+  });
+}

@@ -1,0 +1,23 @@
+meta {
+  name: Capability statement
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{fhirUrl}}/metadata
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/fhir+json
+}
+
+tests {
+  test("server supports FHIR R4", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().resourceType).to.equal("CapabilityStatement");
+    expect(res.getBody().fhirVersion).to.match(/^4\.0/);
+  });
+}

@@ -1,0 +1,26 @@
+meta {
+  name: Read patient
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{fhirUrl}}/Patient/{{patientId}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/fhir+json
+}
+
+tests {
+  test("returns the saved patient", function () {
+    const p = res.getBody();
+    expect(res.getStatus()).to.equal(200);
+    expect(p.name[0].family).to.equal("Testpatient");
+    expect(p.gender).to.equal("female");
+    expect(p.birthDate).to.equal("1985-04-12");
+    expect(p.identifier[0].value).to.equal(bru.getVar("patientIdentifier"));
+  });
+}

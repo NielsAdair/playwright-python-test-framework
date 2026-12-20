@@ -1,0 +1,38 @@
+meta {
+  name: Update booking
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{bookerUrl}}/booking/{{bookingId}}
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Cookie: token={{token}}
+}
+
+body:json {
+  {
+    "firstname": "Updated",
+    "lastname": "User",
+    "totalprice": 200,
+    "depositpaid": true,
+    "bookingdates": {
+      "checkin": "2027-01-10",
+      "checkout": "2027-01-12"
+    },
+    "additionalneeds": "Breakfast"
+  }
+}
+
+tests {
+  test("returns 200 with the updated data", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().firstname).to.equal("Updated");
+    expect(res.getBody().totalprice).to.equal(200);
+  });
+}

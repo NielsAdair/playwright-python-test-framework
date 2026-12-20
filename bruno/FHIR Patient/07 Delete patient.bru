@@ -1,0 +1,21 @@
+meta {
+  name: Delete patient
+  type: http
+  seq: 7
+}
+
+delete {
+  url: {{fhirUrl}}/Patient/{{patientId}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/fhir+json
+}
+
+tests {
+  test("succeeds", function () {
+    expect([200, 204]).to.include(res.getStatus());
+  });
+}

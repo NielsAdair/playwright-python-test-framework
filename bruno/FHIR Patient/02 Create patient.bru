@@ -1,0 +1,52 @@
+meta {
+  name: Create patient
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{fhirUrl}}/Patient
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/fhir+json
+  Content-Type: application/fhir+json
+}
+
+body:json {
+  {
+    "resourceType": "Patient",
+    "identifier": [
+      { "system": "{{identifierSystem}}", "value": "{{patientIdentifier}}" }
+    ],
+    "active": true,
+    "name": [
+      { "use": "official", "family": "Testpatient", "given": ["Playwright"] }
+    ],
+    "gender": "female",
+    "birthDate": "1985-04-12",
+    "telecom": [
+      { "system": "phone", "value": "555-0100", "use": "home" }
+    ]
+  }
+}
+
+script:pre-request {
+  // A unique, made-up identifier so this run never touches anyone else's data
+  bru.setVar("patientIdentifier", "pw-" + Date.now() + "-" + Math.floor(Math.random() * 1000000));
+}
+
+script:post-response {
+  bru.setVar("patientId", res.getBody().id);
+}
+
+tests {
+  test("returns 201 with a new id at version 1", function () {
+    expect(res.getStatus()).to.equal(201);
+    expect(res.getBody().resourceType).to.equal("Patient");
+    expect(res.getBody().id).to.be.a("string").and.not.be.empty;
+    expect(res.getBody().meta.versionId).to.equal("1");
+  });
+}

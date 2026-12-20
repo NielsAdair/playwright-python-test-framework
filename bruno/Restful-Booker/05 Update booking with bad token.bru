@@ -1,0 +1,36 @@
+meta {
+  name: Update booking with bad token
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{bookerUrl}}/booking/{{bookingId}}
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Cookie: token=not-a-real-token
+}
+
+body:json {
+  {
+    "firstname": "Test",
+    "lastname": "User",
+    "totalprice": 150,
+    "depositpaid": true,
+    "bookingdates": {
+      "checkin": "2027-01-10",
+      "checkout": "2027-01-12"
+    },
+    "additionalneeds": "Breakfast"
+  }
+}
+
+tests {
+  test("is forbidden (403)", function () {
+    expect(res.getStatus()).to.equal(403);
+  });
+}

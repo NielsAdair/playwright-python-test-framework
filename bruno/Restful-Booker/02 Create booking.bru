@@ -1,0 +1,47 @@
+meta {
+  name: Create booking
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{bookerUrl}}/booking
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "firstname": "Test",
+    "lastname": "User",
+    "totalprice": 150,
+    "depositpaid": true,
+    "bookingdates": {
+      "checkin": "2027-01-10",
+      "checkout": "2027-01-12"
+    },
+    "additionalneeds": "Breakfast"
+  }
+}
+
+script:post-response {
+  bru.setVar("bookingId", res.getBody().bookingid);
+}
+
+tests {
+  test("returns 200 with a numeric booking id", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().bookingid).to.be.a("number");
+  });
+
+  test("echoes the booking data", function () {
+    const booking = res.getBody().booking;
+    expect(booking.firstname).to.equal("Test");
+    expect(booking.totalprice).to.equal(150);
+    expect(booking.bookingdates.checkin).to.equal("2027-01-10");
+  });
+}

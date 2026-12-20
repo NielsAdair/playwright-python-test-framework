@@ -1,0 +1,21 @@
+meta {
+  name: Get deleted booking
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{bookerUrl}}/booking/{{bookingId}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("is gone (404)", function () {
+    expect(res.getStatus()).to.equal(404);
+  });
+}

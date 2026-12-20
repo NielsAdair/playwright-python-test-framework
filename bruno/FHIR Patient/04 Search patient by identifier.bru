@@ -1,0 +1,26 @@
+meta {
+  name: Search patient by identifier
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{fhirUrl}}/Patient?identifier={{identifierSystem}}%7C{{patientIdentifier}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/fhir+json
+}
+
+tests {
+  test("returns a search Bundle with exactly one match", function () {
+    const bundle = res.getBody();
+    expect(res.getStatus()).to.equal(200);
+    expect(bundle.resourceType).to.equal("Bundle");
+    expect(bundle.type).to.equal("searchset");
+    expect(bundle.entry).to.have.lengthOf(1);
+    expect(bundle.entry[0].resource.id).to.equal(bru.getVar("patientId"));
+  });
+}

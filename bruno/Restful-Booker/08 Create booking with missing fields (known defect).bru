@@ -1,0 +1,29 @@
+meta {
+  name: Create booking with missing fields (known defect)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{bookerUrl}}/booking
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "firstname": "Only"
+  }
+}
+
+tests {
+  // KNOWN DEFECT: a correct API would answer 400 Bad Request.
+  // This test documents the current behavior, so it fails if the defect is ever fixed.
+  test("known defect: returns 500 instead of 400", function () {
+    expect(res.getStatus()).to.equal(500);
+  });
+}

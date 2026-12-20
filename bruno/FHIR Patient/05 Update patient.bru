@@ -1,0 +1,42 @@
+meta {
+  name: Update patient
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{fhirUrl}}/Patient/{{patientId}}
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/fhir+json
+  Content-Type: application/fhir+json
+}
+
+body:json {
+  {
+    "resourceType": "Patient",
+    "id": "{{patientId}}",
+    "identifier": [
+      { "system": "{{identifierSystem}}", "value": "{{patientIdentifier}}" }
+    ],
+    "active": true,
+    "name": [
+      { "use": "official", "family": "Testpatient", "given": ["Playwright"] }
+    ],
+    "gender": "female",
+    "birthDate": "1985-04-12",
+    "telecom": [
+      { "system": "phone", "value": "555-0199", "use": "mobile" }
+    ]
+  }
+}
+
+tests {
+  test("returns 200 and increments the version to 2", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().meta.versionId).to.equal("2");
+  });
+}
