@@ -63,3 +63,5 @@ pytest.ini        Base URL, browser, reports, markers
 - **Independent tests.** Each test creates its own data and cleans up, so tests can run in any order.
 - **Stable locators.** Elements are found by `data-test` attributes, not by layout or styling.
 - **Out of scope:** visual regression, performance, and cross-browser runs. These would be next steps for a real product.
+- 
+![Playwright tests](https://github.com/NielsAdair/playwright-python-test-framework/actions/workflows/tests.yml/badge.svg)
